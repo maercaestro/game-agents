@@ -110,6 +110,10 @@ class Planner(BaseAgent):
         Generate a Game Design Document in Markdown from a free-text concept.
         Returns raw Markdown text.
         """
+        gdd_system = (
+            "You are a senior game designer. "
+            "Output only well-structured Markdown — no JSON, no code fences around the whole document."
+        )
         gdd_prompt = f"""\
 Generate a Game Design Document (GDD) in Markdown for the following game concept.
 
@@ -124,4 +128,4 @@ Include these sections:
 Game concept:
 {game_concept}
 """
-        return self.call(gdd_prompt)
+        return self.call(gdd_prompt, system_override=gdd_system)
