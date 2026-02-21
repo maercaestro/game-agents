@@ -1,0 +1,8 @@
+*.env
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+pipeline/cost_log.jsonl
+docs/*.md
+rn_project/
